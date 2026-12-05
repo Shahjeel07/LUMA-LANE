@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#050711" />
+  <title>LUMA LANE — Jeel's Development</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;800;900&family=Rajdhani:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Primary Fullscreen Game & Menu Background Canvas -->
+    <canvas id="game-canvas" aria-label="Luma Lane Game World"></canvas>
+
+    <!-- =========================================================
+         CINEMATIC INTRODUCTION OVERLAY
+         ========================================================= -->
+    <section id="intro-screen" class="screen screen--active" aria-label="Cinematic Introduction">
+      <canvas id="intro-canvas"></canvas>
+
+      <div class="intro-controls">
+        <button id="audio-unlock-hint" class="pill-hint" type="button">
+          <span class="pulse-dot"></span>
+          <span>TAP OR PRESS ANY KEY FOR SOUND</span>
+        </button>
+
+        <button id="btn-skip-intro" class="btn-skip" type="button">
+          <span>SKIP INTRO</span>
+          <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
+            <path d="M5 4l10 8-10 8V4zm12 0h2v16h-2V4z" fill="currentColor" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         MAIN MENU SCREEN
+         ========================================================= -->
+    <section id="menu-screen" class="screen" aria-label="Main Menu">
+      <div class="menu-container glass-panel">
+        <div class="studio-badge">
+          <span class="studio-line"></span>
+          <span>JEEL'S DEVELOPMENT</span>
+          <span class="studio-line"></span>
+        </div>
+
+        <h1 class="game-title">
+          <span class="title-luma">LUMA</span>
+          <span class="title-lane">LANE</span>
+        </h1>
+
+        <p class="game-tagline">DRIVE THE LIGHT. BRING THE CITY ALIVE.</p>
+
+        <div class="menu-stats">
+          <div class="stat-chip">
+            <span class="stat-label">BEST SCORE</span>
+            <span id="menu-best-score" class="stat-value">0</span>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-chip">
+            <span class="stat-label">TOTAL ENERGY</span>
+            <span id="menu-total-energy" class="stat-value stat-value--cyan">0</span>
+          </div>
+        </div>
+
+        <nav class="menu-actions" aria-label="Primary Navigation">
+          <button id="btn-play" class="btn btn--primary" type="button">
+            <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
+              <path d="M8 5v14l11-7z" fill="currentColor" />
+            </svg>
+            <span>PLAY</span>
+          </button>
+
+          <button id="btn-garage" class="btn btn--secondary" type="button">
+            <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
+              <path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1.5S5.67 13 6.5 13s1.5.67 1.5 1.5S7.33 16 6.5 16zm11 0c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 11l1.5-4.5h11L19 11H5z" fill="currentColor" />
+            </svg>
+            <span>GARAGE</span>
+          </button>
+
+          <button id="btn-howto" class="btn btn--secondary" type="button">
+            <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
+              <path d="M11 18h2v-2h-2v2zm1-16C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm0-14c-2.21 0-4 1.79-4 4h2c0-1.1.9-2 2-2s2 .9 2 2c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5 0-2.21-1.79-4-4-4z" fill="currentColor" />
+            </svg>
+            <span>HOW TO PLAY</span>
+          </button>
+
+          <button id="btn-settings" class="btn btn--secondary" type="button">
+            <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
+              <path d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58a.49.49 0 00.12-.61l-1.92-3.32a.49.49 0 00-.59-.22l-2.39.96a7.03 7.03 0 00-1.62-.94l-.36-2.54A.484.484 0 0014 2h-4a.484.484 0 00-.48.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 00-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58a.49.49 0 00-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.27.41.48.41h4c.24 0 .44-.17.48-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z" fill="currentColor" />
+            </svg>
+            <span>SETTINGS</span>
+          </button>
+        </nav>
+
+        <footer class="menu-footer">
+          <span>ARCADE EDITION // USE A/D OR ARROWS</span>
+        </footer>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         GARAGE SCREEN
+         ========================================================= -->
+    <section id="garage-screen" class="screen" aria-label="Garage">
+      <div class="panel-card glass-panel panel-card--wide">
+        <header class="panel-header">
+          <div>
+            <p class="panel-eyebrow">VEHICLE CUSTOMIZATION</p>
+            <h2 class="panel-title">NEON GARAGE</h2>
+          </div>
+          <div class="energy-wallet">
+            <span class="wallet-label">ENERGY</span>
+            <span id="garage-energy-balance" class="wallet-value">0</span>
+          </div>
+        </header>
+
+        <div class="garage-layout">
+          <div class="garage-preview-box">
+            <canvas id="garage-canvas" width="280" height="280" aria-label="Car Preview"></canvas>
+            <div class="garage-car-meta">
+              <h3 id="garage-car-name" class="car-name">SPECTRE // BLUE</h3>
+              <p id="garage-car-desc" class="car-desc">Balanced twin-turbine electric interceptor.</p>
+            </div>
+            <button id="btn-garage-action" class="btn btn--primary btn--full" type="button">
+              EQUIPPED
+            </button>
+          </div>
+
+          <div id="garage-car-list" class="garage-options" role="list">
+            <!-- Populated dynamically by ui.js -->
+          </div>
+        </div>
+
+        <footer class="panel-footer">
+          <button id="btn-garage-back" class="btn btn--ghost" type="button">
+            <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
+              <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" fill="currentColor" />
+            </svg>
+            <span>BACK TO MENU</span>
+          </button>
+        </footer>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         HOW TO PLAY SCREEN
+         ========================================================= -->
+    <section id="howto-screen" class="screen" aria-label="How To Play">
+      <div class="panel-card glass-panel panel-card--wide">
+        <header class="panel-header">
+          <div>
+            <p class="panel-eyebrow">DRIVER BRIEFING</p>
+            <h2 class="panel-title">HOW TO PLAY</h2>
+          </div>
+        </header>
+
+        <div class="howto-grid">
+          <article class="howto-item">
+            <div class="howto-graphic howto-graphic--keys">
+              <span class="keycap">A</span>
+              <span class="keycap">D</span>
+              <span class="keycap-sep">/</span>
+              <span class="keycap">&larr;</span>
+              <span class="keycap">&rarr;</span>
+            </div>
+            <h3>STEER YOUR CAR</h3>
+            <p>Use Arrow Keys, A / D, or tap the left and right sides on mobile to switch across the 3 lanes.</p>
+          </article>
+
+          <article class="howto-item">
+            <div class="howto-graphic">
+              <span class="orb-preview orb-preview--blue"></span>
+            </div>
+            <h3>COLLECT BLUE ORBS</h3>
+            <p>Each blue energy orb grants +10 Energy and bonus score to help power up the city grid.</p>
+          </article>
+
+          <article class="howto-item">
+            <div class="howto-graphic">
+              <span class="orb-preview orb-preview--gold"></span>
+            </div>
+            <h3>CATCH GOLDEN ORBS</h3>
+            <p>Rare golden orbs award +30 Energy, big bonus points, and trigger a brief slow-motion surge.</p>
+          </article>
+
+          <article class="howto-item">
+            <div class="howto-graphic">
+              <span class="obstacle-preview"></span>
+            </div>
+            <h3>AVOID DARK BARRIERS</h3>
+            <p>Corrupted dark-energy obstacles end your run immediately on impact. Stay sharp as speed rises.</p>
+          </article>
+
+          <article class="howto-item howto-item--wide">
+            <div class="howto-graphic">
+              <div class="city-bars">
+                <span></span><span></span><span></span><span></span>
+              </div>
+            </div>
+            <div>
+              <h3>RESTORE THE CITY</h3>
+              <p>Every 100 Energy collected illuminates a new city sector, transforming the skyline from dark to neon.</p>
+            </div>
+          </article>
+        </div>
+
+        <footer class="panel-footer panel-footer--split">
+          <button id="btn-howto-back" class="btn btn--ghost" type="button">
+            <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
+              <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" fill="currentColor" />
+            </svg>
+            <span>BACK</span>
+          </button>
+          <button id="btn-howto-play" class="btn btn--primary" type="button">
+            <span>START DRIVING</span>
+          </button>
+        </footer>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SETTINGS SCREEN
+         ========================================================= -->
+    <section id="settings-screen" class="screen" aria-label="Settings">
+      <div class="panel-card glass-panel">
+        <header class="panel-header">
+          <div>
+            <p class="panel-eyebrow">SYSTEM PREFERENCES</p>
+            <h2 class="panel-title">SETTINGS</h2>
+          </div>
+        </header>
+
+        <div class="settings-list">
+          <div class="setting-row">
+            <div class="setting-info">
+              <span class="setting-label">MUSIC</span>
+              <span class="setting-sub">Ambient synthwave soundtrack</span>
+            </div>
+            <button id="toggle-music" class="switch" type="button" role="switch" aria-checked="true">
+              <span class="switch-thumb"></span>
+            </button>
+          </div>
+
+          <div class="setting-row setting-row--slider">
+            <label class="setting-label" for="slider-music-vol">
+              MUSIC VOLUME <span id="val-music-vol" class="range-val">60%</span>
+            </label>
+            <input id="slider-music-vol" class="neon-slider" type="range" min="0" max="100" value="60" />
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <span class="setting-label">SOUND EFFECTS</span>
+              <span class="setting-sub">Engine hum, orbs, impacts &amp; UI</span>
+            </div>
+            <button id="toggle-sfx" class="switch" type="button" role="switch" aria-checked="true">
+              <span class="switch-thumb"></span>
+            </button>
+          </div>
+
+          <div class="setting-row setting-row--slider">
+            <label class="setting-label" for="slider-sfx-vol">
+              SFX VOLUME <span id="val-sfx-vol" class="range-val">75%</span>
+            </label>
+            <input id="slider-sfx-vol" class="neon-slider" type="range" min="0" max="100" value="75" />
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <span class="setting-label">FULLSCREEN MODE</span>
+              <span class="setting-sub">Immersive edge-to-edge display</span>
+            </div>
+            <button id="btn-fullscreen" class="btn btn--small btn--secondary" type="button">
+              TOGGLE
+            </button>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <span class="setting-label">CINEMATIC INTRO</span>
+              <span class="setting-sub">Watch the opening sequence again</span>
+            </div>
+            <button id="btn-replay-intro" class="btn btn--small btn--secondary" type="button">
+              REPLAY
+            </button>
+          </div>
+
+          <div class="setting-row setting-row--danger">
+            <div class="setting-info">
+              <span class="setting-label">RESET SAVED PROGRESS</span>
+              <span class="setting-sub">Clears best score, energy &amp; unlocked cars</span>
+            </div>
+            <button id="btn-reset-progress" class="btn btn--small btn--danger" type="button">
+              RESET
+            </button>
+          </div>
+
+          <div id="reset-confirm-bar" class="confirm-bar hidden">
+            <span>Erase all saved data?</span>
+            <div class="confirm-actions">
+              <button id="btn-reset-confirm" class="btn btn--small btn--danger" type="button">YES, ERASE</button>
+              <button id="btn-reset-cancel" class="btn btn--small btn--ghost" type="button">CANCEL</button>
+            </div>
+          </div>
+        </div>
+
+        <footer class="panel-footer">
+          <button id="btn-settings-back" class="btn btn--ghost" type="button">
+            <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
+              <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z" fill="currentColor" />
+            </svg>
+            <span>BACK TO MENU</span>
+          </button>
+        </footer>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         IN-GAME HUD & MOBILE CONTROLS
+         ========================================================= -->
+    <section id="hud-screen" class="screen screen--hud" aria-label="Game HUD">
+      <div class="hud-top">
+        <div class="hud-group">
+          <div class="hud-card">
+            <span class="hud-label">SCORE</span>
+            <span id="hud-score" class="hud-value">0</span>
+          </div>
+
+          <div class="hud-card">
+            <span class="hud-label">ENERGY</span>
+            <span id="hud-energy" class="hud-value hud-value--cyan">0</span>
+          </div>
+        </div>
+
+        <div class="hud-progress-wrap">
+          <div class="hud-progress-head">
+            <span id="hud-sector" class="hud-sector">CITY SECTOR 0</span>
+            <span id="hud-sector-pct" class="hud-pct">0 / 100</span>
+          </div>
+          <div class="hud-progress-track">
+            <div id="hud-sector-bar" class="hud-progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="hud-group hud-group--right">
+          <div class="hud-card hud-card--speed">
+            <span class="hud-label">SPEED</span>
+            <span id="hud-speed" class="hud-value hud-value--pink">120 <small>KM/H</small></span>
+          </div>
+
+          <button id="btn-hud-sound" class="hud-icon-btn" type="button" aria-label="Toggle Sound">
+            <svg id="icon-sound-on" viewBox="0 0 24 24" class="icon" aria-hidden="true">
+              <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z" fill="currentColor" />
+            </svg>
+            <svg id="icon-sound-off" viewBox="0 0 24 24" class="icon hidden" aria-hidden="true">
+              <path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z" fill="currentColor" />
+            </svg>
+          </button>
+
+          <button id="btn-hud-pause" class="hud-icon-btn" type="button" aria-label="Pause Game">
+            <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
+              <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z" fill="currentColor" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- City Restored Notification Banner -->
+      <div id="city-restored-banner" class="city-banner" aria-live="polite">
+        <span class="city-banner-tag">ENERGY MILESTONE</span>
+        <strong id="city-banner-title">CITY RESTORED — SECTOR 1</strong>
+      </div>
+
+      <!-- Mobile Touch Zones & Visible Left/Right Control Buttons -->
+      <div id="mobile-controls" class="mobile-controls">
+        <button id="btn-touch-left" class="touch-btn touch-btn--left" type="button" aria-label="Steer Left">
+          <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
+            <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z" fill="currentColor" />
+          </svg>
+        </button>
+
+        <button id="btn-touch-right" class="touch-btn touch-btn--right" type="button" aria-label="Steer Right">
+          <svg viewBox="0 0 24 24" class="icon" aria-hidden="true">
+            <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z" fill="currentColor" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PAUSE OVERLAY
+         ========================================================= -->
+    <section id="pause-screen" class="screen screen--overlay" aria-label="Game Paused">
+      <div class="modal-card glass-panel">
+        <p class="panel-eyebrow">SYSTEM STANDBY</p>
+        <h2 class="panel-title">PAUSED</h2>
+        <div class="modal-actions">
+          <button id="btn-resume" class="btn btn--primary" type="button">RESUME</button>
+          <button id="btn-restart-pause" class="btn btn--secondary" type="button">RESTART</button>
+          <button id="btn-menu-pause" class="btn btn--ghost" type="button">MAIN MENU</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         GAME OVER OVERLAY
+         ========================================================= -->
+    <section id="gameover-screen" class="screen screen--overlay" aria-label="Game Over">
+      <div class="modal-card glass-panel modal-card--gameover">
+        <p id="gameover-badge" class="panel-eyebrow">ENERGY LINK SEVERED</p>
+        <h2 class="panel-title">GAME OVER</h2>
+
+        <div class="gameover-stats">
+          <div class="go-stat">
+            <span class="go-label">FINAL SCORE</span>
+            <span id="go-final-score" class="go-value">0</span>
+          </div>
+          <div class="go-stat">
+            <span class="go-label">BEST SCORE</span>
+            <span id="go-best-score" class="go-value go-value--gold">0</span>
+          </div>
+          <div class="go-stat">
+            <span class="go-label">RUN ENERGY</span>
+            <span id="go-run-energy" class="go-value go-value--cyan">0</span>
+          </div>
+          <div class="go-stat">
+            <span class="go-label">TOTAL ENERGY</span>
+            <span id="go-total-energy" class="go-value">0</span>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button id="btn-play-again" class="btn btn--primary" type="button">PLAY AGAIN</button>
+          <button id="btn-menu-gameover" class="btn btn--ghost" type="button">MAIN MENU</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Scripts ordered cleanly without bundler requirements -->
+  <script src="js/storage.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/player.js"></script>
+  <script src="js/intro.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
